@@ -835,5 +835,56 @@
             document.getElementById('success-box').classList.remove('hidden');
         }
     </script>
+    <!-- Fitur tambahan: progres scroll, kembali ke atas, lihat gambar, animasi -->
+    <style>
+        #progress-bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:#0ea5e9;z-index:60;pointer-events:none}
+        #to-top{position:fixed;right:1.25rem;bottom:1.25rem;width:3rem;height:3rem;border-radius:9999px;background:#0284c7;color:#fff;font-size:1.5rem;z-index:55;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+        #to-top.show{opacity:1;visibility:visible}
+        #viewer{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;margin:auto}
+        #viewer::backdrop{background:rgba(2,6,23,.9)}
+        #viewer img{display:block;max-width:96vw;max-height:84vh;background:#fff;border-radius:.5rem}
+        #viewer button{display:block;margin:0 0 .5rem auto;padding:.4rem 1rem;border-radius:.5rem;background:#fff;color:#0f172a;font-weight:700}
+        .fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+        .fade-in.visible{opacity:1;transform:none}
+    </style>
+    <div id="progress-bar"></div>
+    <button id="to-top" type="button" aria-label="Kembali ke atas">&uarr;</button>
+    <dialog id="viewer" aria-label="Pratinjau gambar">
+        <button type="button">Tutup &times;</button>
+        <img alt="">
+    </dialog>
+    <script>
+        (() => {
+            const bar = document.getElementById('progress-bar');
+            const top = document.getElementById('to-top');
+            const onScroll = () => {
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
+                top.classList.toggle('show', window.scrollY > 500);
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+            top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            const viewer = document.getElementById('viewer');
+            const big = viewer.querySelector('img');
+            document.querySelectorAll('#drawings a').forEach(link => link.addEventListener('click', e => {
+                if (!viewer.showModal) return;
+                e.preventDefault();
+                big.src = link.href;
+                big.alt = link.querySelector('img').alt;
+                viewer.showModal();
+            }));
+            viewer.querySelector('button').addEventListener('click', () => viewer.close());
+            viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+
+            if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const io = new IntersectionObserver(entries => entries.forEach(en => {
+                    if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
+                }), { rootMargin: '0px 0px -40px 0px' });
+                document.querySelectorAll('main section:not(#home)').forEach(el => { el.classList.add('fade-in'); io.observe(el); });
+            }
+        })();
+    </script>
 </body>
 </html>
