@@ -65,11 +65,14 @@
                 </div>
                 
                 <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center space-x-8">
+                <div class="hidden lg:flex items-center space-x-5 text-sm">
                     <a href="#home" class="hover:text-primary-500 transition-colors">Beranda</a>
                     <a href="#about" class="hover:text-primary-500 transition-colors">Tentang</a>
                     <a href="#skills" class="hover:text-primary-500 transition-colors">Keahlian</a>
                     <a href="#academic" class="hover:text-primary-500 transition-colors">Akademik</a>
+                    <a href="#work-experience" class="hover:text-primary-500 transition-colors">Kerja</a>
+                    <a href="#academic-project" class="hover:text-primary-500 transition-colors">Proyek</a>
+                    <a href="#drawings" class="hover:text-primary-500 transition-colors">Gambar</a>
                     <a href="#experience" class="hover:text-primary-500 transition-colors">Organisasi & Aksi</a>
                     <a href="#contact" class="hover:text-primary-500 transition-colors">Kontak</a>
                     
@@ -80,7 +83,7 @@
                 </div>
 
                 <!-- Mobile Menu Button & Dark Mode -->
-                <div class="flex items-center space-x-4 md:hidden">
+                <div class="flex items-center space-x-4 lg:hidden">
                     <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="Toggle Theme Mobile">
                         <i id="theme-icon-mobile" data-lucide="moon" class="w-5 h-5 text-slate-600 dark:text-slate-300"></i>
                     </button>
@@ -92,11 +95,14 @@
         </div>
 
         <!-- Mobile Menu Container -->
-        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 space-y-2">
+        <div id="mobile-menu" class="hidden lg:hidden px-4 pt-2 pb-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 space-y-2">
             <a href="#home" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Beranda</a>
             <a href="#about" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Tentang</a>
             <a href="#skills" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Keahlian</a>
             <a href="#academic" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Akademik</a>
+            <a href="#work-experience" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Kerja</a>
+            <a href="#academic-project" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Proyek</a>
+            <a href="#drawings" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Gambar</a>
             <a href="#experience" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Organisasi & Aksi</a>
             <a href="#contact" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Kontak</a>
         </div>
@@ -547,7 +553,7 @@
                         <!-- Card Body / Achievements -->
                         <div class="mt-6 pl-2 sm:pl-4 space-y-4">
                             <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                                Memimpin penuh seluruh kepanitian dalam merancang, melaksanakan, dan menyukseskan pameran perguruan tinggi (*Campus Expo*) di SMAN 22 Palembang yang mempertemukan puluhan universitas besar dengan ratusan siswa kelas XII.
+                                Memimpin penuh seluruh kepanitiaan dalam merancang, melaksanakan, dan menyukseskan pameran perguruan tinggi (<em>Campus Expo</em>) di SMAN 22 Palembang yang mempertemukan puluhan universitas besar dengan ratusan siswa kelas XII.
                             </p>
                             <!-- Key Accomplishments with customized checklist -->
                             <div class="space-y-2.5 pt-2">
@@ -737,7 +743,7 @@
                     <!-- Success Notification Box -->
                     <div id="success-box" class="hidden mt-4 p-4 bg-emerald-100 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 rounded-xl flex items-center gap-2">
                         <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0"></i>
-                        <p class="text-sm font-medium">Terima kasih! Pesan simulasi Anda berhasil dikirim.</p>
+                        <p class="text-sm font-medium">Aplikasi email akan terbuka. Tekan Kirim di sana. Jika tidak terbuka, kirim ke zaenid07@gmail.com.</p>
                     </div>
                 </div>
             </div>
@@ -753,8 +759,8 @@
             <div class="flex items-center gap-4 text-sm text-slate-500">
                 <a href="#home" class="hover:text-primary-500 transition-colors">Beranda</a>
                 <span>&bull;</span>
-                <a href="https://github.com" target="_blank" class="hover:text-primary-500 transition-colors flex items-center gap-1">
-                    <i data-lucide="github" class="w-4 h-4"></i> GitHub Pages
+                <a href="https://github.com/Maleek077" target="_blank" class="hover:text-primary-500 transition-colors flex items-center gap-1">
+                    <i data-lucide="github" class="w-4 h-4"></i> GitHub
                 </a>
             </div>
         </div>
@@ -820,17 +826,11 @@
         // Form Kontak Simulasi
         function handleContactSubmit(event) {
             event.preventDefault();
-            const form = document.getElementById('contact-form');
-            const successBox = document.getElementById('success-box');
-
-            // Tampilkan pesan sukses dan kosongkan form
-            successBox.classList.remove('hidden');
-            form.reset();
-
-            // Sembunyikan notifikasi setelah 5 detik
-            setTimeout(() => {
-                successBox.classList.add('hidden');
-            }, 5000);
+            const val = id => document.getElementById(id).value.trim();
+            const subject = 'Pesan portofolio dari ' + val('name');
+            const body = val('message') + '\n\nNama: ' + val('name') + '\nKontak: ' + val('email');
+            window.location.href = 'mailto:zaenid07@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+            document.getElementById('success-box').classList.remove('hidden');
         }
     </script>
 </body>
