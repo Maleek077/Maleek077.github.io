@@ -28,18 +28,19 @@ window.PROJECTS = [
     title: "Perencanaan Rumah Tinggal 1 Lantai Type 36/78",
     cats: ["arsitektur", "gambar"],
     year: "2026",
-    course: "Gambar Teknik 2",
-    summary: "Denah dan tiga potongan (A-A, B-B, C-C) rumah tinggal satu lantai pada skala 1 : 100.",
+    course: "Gambar Teknik 2, Semester 2",
+    summary: "Satu set gambar kerja rumah tinggal satu lantai: denah, empat tampak, empat potongan, serta detail kusen dan pondasi.",
     software: ["AutoCAD"],
     thumb: "gambar/web/denah-type-36-thumb.webp",
     img: "gambar/web/denah-type-36.webp",
     process: [
-      "Membaca ukuran dan titik dimensi pada denah.",
-      "Menggambar denah lengkap dengan dimensi dan grid kolom.",
-      "Menggambar potongan A-A, B-B, dan C-C.",
-      "Menyajikan gambar pada skala 1 : 100."
+      "Menggambar denah lengkap dengan dimensi, grid kolom, dan penanda potongan.",
+      "Menggambar empat tampak (depan, belakang, samping kanan, samping kiri).",
+      "Menggambar potongan A-A, B-B, C-C, dan D-D.",
+      "Menggambar detail kusen pintu, kusen jendela, dan pondasi batu kali.",
+      "Menyajikan gambar pada lembar A4 dengan skala 1 : 100 dan 1 : 20 untuk detail."
     ],
-    result: "Satu set gambar kerja: denah dan tiga potongan rumah Type 36/78. Seluruh gambar ada di bagian Galeri."
+    result: "Satu set 12 gambar kerja yang dibuat di AutoCAD. Seluruhnya bisa dilihat di bagian Galeri."
   },
   {
     id: "gedung-resor",
@@ -139,10 +140,18 @@ window.GALLERY_CATS = {
 
 /* src kosong = belum ada foto (ditampilkan sebagai placeholder) */
 window.GALLERY = [
-  { cat: "drawing", title: "Denah Type 36/78", sub: "Skala 1 : 100", thumb: "gambar/web/denah-type-36-thumb.webp", src: "gambar/web/denah-type-36.webp", w: 1600, h: 974 },
-  { cat: "drawing", title: "Potongan A-A", sub: "Skala 1 : 100", thumb: "gambar/web/potongan-A-A-thumb.webp", src: "gambar/web/potongan-A-A.webp", w: 1600, h: 979 },
-  { cat: "drawing", title: "Potongan B-B", sub: "Skala 1 : 100", thumb: "gambar/web/potongan-B-B-thumb.webp", src: "gambar/web/potongan-B-B.webp", w: 1600, h: 994 },
-  { cat: "drawing", title: "Potongan C-C", sub: "Skala 1 : 100", thumb: "gambar/web/potongan-C-C-thumb.webp", src: "gambar/web/potongan-C-C.webp", w: 1600, h: 1084 },
+  { cat: "drawing", title: "Denah Type 36/78", sub: "Skala 1 : 100", thumb: "gambar/web/denah-type-36-thumb.webp", src: "gambar/web/denah-type-36.webp", w: 1302, h: 1870 },
+  { cat: "drawing", title: "Tampak Depan", sub: "Skala 1 : 100", thumb: "gambar/web/tampak-depan-thumb.webp", src: "gambar/web/tampak-depan.webp", w: 986, h: 980 },
+  { cat: "drawing", title: "Tampak Belakang", sub: "Skala 1 : 100", thumb: "gambar/web/tampak-belakang-thumb.webp", src: "gambar/web/tampak-belakang.webp", w: 956, h: 1012 },
+  { cat: "drawing", title: "Tampak Samping Kanan", sub: "Skala 1 : 100", thumb: "gambar/web/tampak-samping-kanan-thumb.webp", src: "gambar/web/tampak-samping-kanan.webp", w: 1362, h: 797 },
+  { cat: "drawing", title: "Tampak Samping Kiri", sub: "Skala 1 : 100", thumb: "gambar/web/tampak-samping-kiri-thumb.webp", src: "gambar/web/tampak-samping-kiri.webp", w: 1376, h: 831 },
+  { cat: "drawing", title: "Potongan A-A", sub: "Skala 1 : 100", thumb: "gambar/web/potongan-A-A-thumb.webp", src: "gambar/web/potongan-A-A.webp", w: 1439, h: 1166 },
+  { cat: "drawing", title: "Potongan B-B", sub: "Skala 1 : 100", thumb: "gambar/web/potongan-B-B-thumb.webp", src: "gambar/web/potongan-B-B.webp", w: 1447, h: 1159 },
+  { cat: "drawing", title: "Potongan C-C", sub: "Skala 1 : 100", thumb: "gambar/web/potongan-C-C-thumb.webp", src: "gambar/web/potongan-C-C.webp", w: 1354, h: 1170 },
+  { cat: "drawing", title: "Potongan D-D", sub: "Skala 1 : 100", thumb: "gambar/web/potongan-D-D-thumb.webp", src: "gambar/web/potongan-D-D.webp", w: 959, h: 1160 },
+  { cat: "drawing", title: "Detail Kusen Pintu", sub: "Skala 1 : 20", thumb: "gambar/web/detail-kusen-pintu-thumb.webp", src: "gambar/web/detail-kusen-pintu.webp", w: 799, h: 1382 },
+  { cat: "drawing", title: "Detail Kusen Jendela", sub: "Skala 1 : 20", thumb: "gambar/web/detail-kusen-jendela-thumb.webp", src: "gambar/web/detail-kusen-jendela.webp", w: 1474, h: 1287 },
+  { cat: "drawing", title: "Detail Pondasi Batu Kali", sub: "Skala 1 : 20", thumb: "gambar/web/detail-pondasi-batu-kali-thumb.webp", src: "gambar/web/detail-pondasi-batu-kali.webp", w: 1421, h: 840 },
   { cat: "construction", title: "Dokumentasi Konstruksi", sub: "Foto proyek akan ditambahkan", src: "" },
   { cat: "academic", title: "Proyek Akademik", sub: "Dokumentasi akan ditambahkan", src: "" },
   { cat: "field", title: "Kegiatan Lapangan", sub: "Foto lapangan akan ditambahkan", src: "" },
